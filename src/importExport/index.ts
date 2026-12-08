@@ -126,13 +126,10 @@ const collections: ImportExportPluginConfig['collections'] = [
   { slug: 'blog', ...transfer },
   { slug: 'blog-categories', ...transfer },
   { slug: 'pages', ...transfer },
-  { slug: 'consent-settings', ...transfer },
   { slug: 'users', ...superAdminImport },
   { slug: 'tenants', ...superAdminImport },
   // Rows without their image files would be broken, so media is export only.
   { slug: 'media', ...exportOnly },
-  // Consent records are written only by /api/consent/log and never changed afterwards.
-  { slug: 'consent-logs', ...exportOnly },
 ]
 
 const exportable: string[] = collections.filter((c) => c.export !== false).map((c) => c.slug)

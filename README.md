@@ -106,17 +106,6 @@ The frontend is scaffolded out in this example directory. You can view the code 
 
 If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
 
-## Cookie consent
-
-Each tenant has one cookie banner and a log of the consents its visitors gave. Tenant sites show the banner themselves and talk to two public endpoints.
-
-- **Banner settings** (`consent-settings`): one per tenant, under Cookie consent in the admin. Texts are per language, and an empty text uses the standard wording. Besides the always-on necessary cookies it can ask about preferences, statistics and marketing, the same four categories Cookiebot uses. Raising **revision** shows the banner again to everyone who already answered.
-- **Consent log** (`consent-logs`): one row per answer or change. Tenant admins and super admins can read it, and nobody can add, edit or delete rows. No IP address is stored.
-- `GET /api/consent/config?tenant=<slug>&locale=<code>` returns the banner settings.
-- `POST /api/consent/log` records a consent. It only accepts browsers on the tenant's `domain` (with or without `www`), so that field must match the site's address. Localhost is accepted outside production. This stops other websites writing to a tenant's log, but a script can fake the header, so add rate limiting before going live.
-
-`examples/consent-banner/CookieBanner.tsx` is a ready-made banner for a tenant's Next.js site, built on [vanilla-cookieconsent](https://cookieconsent.orestbida.com).
-
 ## AI features
 
 Everything works without API keys for development: set `AI_MOCK=true` for offline stand-in models (never active in production). Without keys or the mock, the app runs normally and AI features report that they aren't configured.

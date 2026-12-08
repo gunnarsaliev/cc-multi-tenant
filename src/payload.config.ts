@@ -8,13 +8,6 @@ import { fileURLToPath } from 'url'
 
 import { Blog } from './collections/Blog'
 import { BlogCategories } from './collections/BlogCategories'
-import { ConsentLogs } from './collections/ConsentLogs'
-import { ConsentSettings } from './collections/ConsentSettings'
-import {
-  consentConfigEndpoint,
-  consentLogEndpoint,
-  consentLogPreflightEndpoint,
-} from './consent/endpoints'
 import { composePlugin } from './ai/compose'
 import { importExport } from './importExport'
 import { reindexDocumentTask } from './jobs/reindexDocument'
@@ -59,7 +52,7 @@ export default buildConfig({
     },
     user: 'users',
   },
-  collections: [Pages, Blog, BlogCategories, Media, Users, Tenants, ConsentSettings, ConsentLogs],
+  collections: [Pages, Blog, BlogCategories, Media, Users, Tenants],
   // db: mongooseAdapter({
   //   url: process.env.DATABASE_URL as string,
   // }),
@@ -119,12 +112,7 @@ export default buildConfig({
     }
   },
   editor: lexicalEditor({}),
-  endpoints: [
-    searchEndpoint,
-    consentConfigEndpoint,
-    consentLogEndpoint,
-    consentLogPreflightEndpoint,
-  ],
+  endpoints: [searchEndpoint],
   graphQL: {
     schemaOutputFile: path.resolve(dirname, 'generated-schema.graphql'),
   },
@@ -153,8 +141,6 @@ export default buildConfig({
       collections: {
         blog: {},
         'blog-categories': {},
-        'consent-logs': {},
-        'consent-settings': { isGlobal: true },
         media: {},
         pages: {},
       },

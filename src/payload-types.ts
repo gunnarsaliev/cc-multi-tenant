@@ -74,8 +74,6 @@ export interface Config {
     media: Media;
     users: User;
     tenants: Tenant;
-    'consent-settings': ConsentSetting;
-    'consent-logs': ConsentLog;
     'plugin-ai-instructions': PluginAiInstruction;
     exports: Export;
     imports: Import;
@@ -98,8 +96,6 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     tenants: TenantsSelect<false> | TenantsSelect<true>;
-    'consent-settings': ConsentSettingsSelect<false> | ConsentSettingsSelect<true>;
-    'consent-logs': ConsentLogsSelect<false> | ConsentLogsSelect<true>;
     'plugin-ai-instructions': PluginAiInstructionsSelect<false> | PluginAiInstructionsSelect<true>;
     exports: ExportsSelect<false> | ExportsSelect<true>;
     imports: ImportsSelect<false> | ImportsSelect<true>;
@@ -375,56 +371,6 @@ export interface User {
       }[]
     | null;
   collection: 'users';
-}
-/**
- * Leave a text empty to use the standard wording for that language.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "consent-settings".
- */
-export interface ConsentSetting {
-  id: number;
-  tenant?: (number | null) | Tenant;
-  preferencesEnabled?: boolean | null;
-  analyticsEnabled?: boolean | null;
-  marketingEnabled?: boolean | null;
-  privacyPolicyUrl?: string | null;
-  /**
-   * Raise this number to show the banner again to everyone who already answered.
-   */
-  revision?: number | null;
-  title?: string | null;
-  description?: string | null;
-  acceptAllLabel?: string | null;
-  rejectAllLabel?: string | null;
-  manageLabel?: string | null;
-  preferencesTitle?: string | null;
-  saveLabel?: string | null;
-  necessaryDescription?: string | null;
-  preferencesDescription?: string | null;
-  analyticsDescription?: string | null;
-  marketingDescription?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "consent-logs".
- */
-export interface ConsentLog {
-  id: number;
-  tenant?: (number | null) | Tenant;
-  consentId: string;
-  preferences: boolean;
-  analytics: boolean;
-  marketing: boolean;
-  /**
-   * The banner settings revision the visitor answered.
-   */
-  revision?: number | null;
-  url?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -779,14 +725,6 @@ export interface PayloadLockedDocument {
         value: number | Tenant;
       } | null)
     | ({
-        relationTo: 'consent-settings';
-        value: number | ConsentSetting;
-      } | null)
-    | ({
-        relationTo: 'consent-logs';
-        value: number | ConsentLog;
-      } | null)
-    | ({
         relationTo: 'plugin-ai-instructions';
         value: number | PluginAiInstruction;
       } | null)
@@ -996,46 +934,6 @@ export interface TenantsSelect<T extends boolean = true> {
   domain?: T;
   slug?: T;
   allowPublicRead?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "consent-settings_select".
- */
-export interface ConsentSettingsSelect<T extends boolean = true> {
-  tenant?: T;
-  preferencesEnabled?: T;
-  analyticsEnabled?: T;
-  marketingEnabled?: T;
-  privacyPolicyUrl?: T;
-  revision?: T;
-  title?: T;
-  description?: T;
-  acceptAllLabel?: T;
-  rejectAllLabel?: T;
-  manageLabel?: T;
-  preferencesTitle?: T;
-  saveLabel?: T;
-  necessaryDescription?: T;
-  preferencesDescription?: T;
-  analyticsDescription?: T;
-  marketingDescription?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "consent-logs_select".
- */
-export interface ConsentLogsSelect<T extends boolean = true> {
-  tenant?: T;
-  consentId?: T;
-  preferences?: T;
-  analytics?: T;
-  marketing?: T;
-  revision?: T;
-  url?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1299,8 +1197,6 @@ export interface TaskCreateCollectionExport {
       | 'media'
       | 'users'
       | 'tenants'
-      | 'consent-settings'
-      | 'consent-logs'
       | 'plugin-ai-instructions'
       | 'exports'
       | 'imports';

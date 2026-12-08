@@ -151,7 +151,7 @@ describe('import and export', () => {
     expect(await postsTitled(title)).toHaveLength(0)
   })
 
-  it.each(['blog-categories', 'consent-logs', 'consent-settings', 'media', 'pages', 'tenants'])(
+  it.each(['blog-categories', 'media', 'pages', 'tenants'])(
     'exports %s',
     async (slug) => {
       expect((await download(adminA, 'csv', slug)).status).toBe(200)
@@ -194,7 +194,7 @@ describe('import and export', () => {
     expect((await download(viewerA, 'csv')).status).toBe(403)
   })
 
-  it.each(['media', 'consent-logs', 'payload-mcp-api-keys'])(
+  it.each(['media', 'payload-mcp-api-keys'])(
     'refuses imports into %s',
     async (slug) => {
       await expect(
