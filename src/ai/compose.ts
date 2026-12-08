@@ -16,7 +16,7 @@ const OPENAI_MODEL_IDS = ['Oai-text', 'Oai-object', 'gpt-image-1']
 /**
  * The plugin only offers DALL-E and gpt-image-1, which OpenAI no longer serves, so its image model
  * is kept for its settings and pointed at a current one. These models don't return the
- * `revised_prompt` the plugin uses as alt text, and `Media.alt` is required.
+ * `revised_prompt` the plugin uses as alt text, so the prompt stands in for it.
  */
 const IMAGE_MODEL = 'gpt-image-2'
 
