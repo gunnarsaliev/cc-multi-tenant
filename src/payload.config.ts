@@ -173,9 +173,9 @@ export default buildConfig({
       // come after it in the list to see them.
       collections: { exports: true, imports: true, media: true },
       bucket: process.env.R2_BUCKET as string,
-      // Upload straight from the browser to R2, past the 4.5 MB function body limit. Needs a CORS
-      // rule on the bucket allowing PUT from the admin's origin.
-      clientUploads: true,
+      // Uploads go through the server, which stores files flat (bucket/filename) but caps each file
+      // at Vercel's 4.5 MB request limit. clientUploads would lift the cap, but it hard-codes a
+      // random folder per upload (bucket/<uuid>/filename).
       config: {
         endpoint: process.env.R2_ENDPOINT, // https://<account-id>.r2.cloudflarestorage.com
         region: 'auto',
