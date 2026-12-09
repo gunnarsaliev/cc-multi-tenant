@@ -463,6 +463,7 @@ export interface Export {
     | boolean
     | null;
   createdBy?: (number | null) | User;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -501,6 +502,7 @@ export interface Import {
       | null;
   };
   createdBy?: (number | null) | User;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1006,6 +1008,7 @@ export interface ExportsSelect<T extends boolean = true> {
   collectionSlug?: T;
   where?: T;
   createdBy?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1037,6 +1040,7 @@ export interface ImportsSelect<T extends boolean = true> {
         issueDetails?: T;
       };
   createdBy?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

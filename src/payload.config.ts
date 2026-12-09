@@ -127,28 +127,6 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   plugins: [
-    // Vercel functions have a read-only filesystem, so uploads go to Cloudflare R2 through its S3
-    // API. Without R2_BUCKET (local dev) the plugin stays off and Media keeps writing to ./media.
-    s3Storage({
-      enabled: Boolean(process.env.R2_BUCKET),
-      collections: { media: true },
-      bucket: process.env.R2_BUCKET as string,
-      // Upload straight from the browser to R2, past the 4.5 MB function body limit. Needs a CORS
-      // rule on the bucket allowing PUT from the admin's origin.
-      clientUploads: true,
-      config: {
-        endpoint: process.env.R2_ENDPOINT, // https://<account-id>.r2.cloudflarestorage.com
-        region: 'auto',
-        forcePathStyle: true,
-        credentials: {
-          accessKeyId: process.env.R2_ACCESS_KEY_ID as string,
-          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY as string,
-        },
-        // R2 rejects the CRC checksums newer AWS SDKs add to every request by default.
-        requestChecksumCalculation: 'WHEN_REQUIRED',
-        responseChecksumValidation: 'WHEN_REQUIRED',
-      },
-    }),
     composePlugin,
     // CSV and JSON export for every collection, and import where it is safe (see importExport).
     importExport,
@@ -186,6 +164,30 @@ export default buildConfig({
         includeDefaultField: false,
       },
       userHasAccessToAllTenants: (user) => isSuperAdmin(user),
+    }),
+    // Vercel functions have a read-only filesystem, so uploads go to Cloudflare R2 through its S3
+    // API. Without R2_BUCKET (local dev) the plugin stays off and Media keeps writing to ./media.
+    s3Storage({
+      enabled: Boolean(process.env.R2_BUCKET),
+      // exports and imports are the import/export plugin's file collections, so this plugin must
+      // come after it in the list to see them.
+      collections: { exports: true, imports: true, media: true },
+      bucket: process.env.R2_BUCKET as string,
+      // Upload straight from the browser to R2, past the 4.5 MB function body limit. Needs a CORS
+      // rule on the bucket allowing PUT from the admin's origin.
+      clientUploads: true,
+      config: {
+        endpoint: process.env.R2_ENDPOINT, // https://<account-id>.r2.cloudflarestorage.com
+        region: 'auto',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.R2_ACCESS_KEY_ID as string,
+          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY as string,
+        },
+        // R2 rejects the CRC checksums newer AWS SDKs add to every request by default.
+        requestChecksumCalculation: 'WHEN_REQUIRED',
+        responseChecksumValidation: 'WHEN_REQUIRED',
+      },
     }),
   ],
 })
