@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "blog:import": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/importBlog.ts --",
-    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && cross-env NODE_OPTIONS=--no-deprecation next build",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "dev:fresh": "pnpm seed && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
